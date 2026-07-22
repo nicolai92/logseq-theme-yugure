@@ -1,0 +1,26 @@
+{
+  "name": "codemirror",
+  "version": "0.0.1",
+  "description": "",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "watch": "sass --watch src:.",
+    "build": "sass src:. --no-source-map",
+    "clean": "rimraf *.css*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/griimick/codemirror.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/griimick/codemirror/issues"
+  },
+  "homepage": "https://github.com/griimick/codemirror#readme",
+  "dependencies": {
+    "sass": "^1.56.1"
+  }
+}

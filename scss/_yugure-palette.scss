@@ -1,0 +1,96 @@
+// Yūgure (夕暮れ, "dusk") — dark flavor
+// Asayake (朝焼け, "morning glow") — light flavor
+//
+// Same 26-key structure as @catppuccin/palette so the rest of the
+// (unmodified) Catppuccin Logseq stylesheet can consume it directly.
+
+$palette: (
+  // alias: Logseq's optional "always light whiteboard" mode hardcodes
+  // a lookup for a flavor literally named "latte" — point it at our
+  // own light palette so that mode stays on-brand instead of falling
+  // back to real Catppuccin Latte colors.
+  "latte": (
+    "rosewater": #c99a6c,
+    "flamingo":  #d98a78,
+    "pink":      #e15a94,
+    "mauve":     #9b5fbf,
+    "red":       #d8425c,
+    "maroon":    #a83f4a,
+    "peach":     #c87830,
+    "yellow":    #e8c24a,
+    "green":     #6b9450,
+    "teal":      #4a9488,
+    "sky":       #4f9bb8,
+    "sapphire":  #3e6fa8,
+    "blue":      #2e5490,
+    "lavender":  #8670b0,
+    "text":      #2b2550,
+    "subtext1":  #3d3070,
+    "subtext0":  #554686,
+    "overlay2":  #6c5c92,
+    "overlay1":  #8474a0,
+    "overlay0":  #9a8aa8,
+    "surface2":  #a99ba8,
+    "surface1":  #cbbea8,
+    "surface0":  #ded2b4,
+    "base":      #fbf7ee,
+    "mantle":    #f3ecdf,
+    "crust":     #eae1ce
+  ),
+  "asayake": (
+    "rosewater": #c99a6c,
+    "flamingo":  #d98a78,
+    "pink":      #e15a94,
+    "mauve":     #9b5fbf,
+    "red":       #d8425c,
+    "maroon":    #a83f4a,
+    "peach":     #c87830,
+    "yellow":    #e8c24a,
+    "green":     #6b9450,
+    "teal":      #4a9488,
+    "sky":       #4f9bb8,
+    "sapphire":  #3e6fa8,
+    "blue":      #2e5490,
+    "lavender":  #8670b0,
+    "text":      #2b2550,
+    "subtext1":  #3d3070,
+    "subtext0":  #554686,
+    "overlay2":  #6c5c92,
+    "overlay1":  #8474a0,
+    "overlay0":  #9a8aa8,
+    "surface2":  #a99ba8,
+    "surface1":  #cbbea8,
+    "surface0":  #ded2b4,
+    "base":      #fbf7ee,
+    "mantle":    #f3ecdf,
+    "crust":     #eae1ce
+  ),
+  "yugure": (
+    "rosewater": #f0dcc4,
+    "flamingo":  #f0a8a0,
+    "pink":      #f0709f,
+    "mauve":     #c88fe0,
+    "red":       #e8677a,
+    "maroon":    #c25c68,
+    "peach":     #f0a868,
+    "yellow":    #f4de7e,
+    "green":     #a8c48a,
+    "teal":      #7fc4b8,
+    "sky":       #8fcbe0,
+    "sapphire":  #6fa0d8,
+    "blue":      #5c87c4,
+    "lavender":  #b79bd6,
+    "text":      #ede6d6,
+    "subtext1":  #d8cfe8,
+    "subtext0":  #bfb3d9,
+    "overlay2":  #a79bc7,
+    "overlay1":  #8f83af,
+    "overlay0":  #766b96,
+    "surface2":  #4a4570,
+    "surface1":  #38345e,
+    "surface0":  #2a2750,
+    "base":      #191830,
+    "mantle":    #14132a,
+    "crust":     #0f0e22
+  )
+);

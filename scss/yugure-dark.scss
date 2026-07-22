@@ -1,0 +1,34 @@
+@use "main.scss";
+@use "utils.scss" as utils;
+
+$flavor: yugure;
+
+:root:not([data-color]), :root[data-color='none'], :root[data-color='logseq'] {
+  --ctp-cm-theme: 'ctp-#{$flavor}';
+  @include utils.ctp-rgb-vars($flavor);
+  @include utils.ctp-hsl-vars($flavor);
+  // fixed accent: pink (the sunset magenta anchor of the palette)
+  --ctp-accent: #{utils.get-flavor-color-rgb($flavor, "pink")};
+}
+
+$ctp-base: utils.get-flavor-color-rgb($flavor, "base");
+$ctp-pink-color: utils.get-flavor-color($flavor, "pink");
+$ctp-lavender-color: utils.get-flavor-color($flavor, "lavender");
+$ctp-yellow-color: utils.get-flavor-color($flavor, "yellow");
+
+.form-checkbox:checked {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg viewBox='0 0 16 16' fill='rgb(#{$ctp-base})' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0z'/%3E%3C/svg%3E") !important;
+}
+
+// ---------------------------------------------------------------
+// Yūgure signature: sunset gradient accent line under the header
+// ---------------------------------------------------------------
+#head {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    $ctp-pink-color,
+    $ctp-lavender-color,
+    $ctp-yellow-color
+  ) 1;
+}

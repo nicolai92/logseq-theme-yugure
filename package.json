@@ -1,0 +1,29 @@
+{
+  "name": "yugure-theme",
+  "version": "1.0.0",
+  "description": "Yūgure (夕暮れ) / Asayake (朝焼け) — a Japanese sunset-inspired Logseq theme with a signature sunset gradient header accent.",
+  "author": "nicolai92",
+  "license": "MIT",
+  "logseq": {
+    "id": "yugure-theme",
+    "title": "Yūgure Theme",
+    "icon": "./icon.svg",
+    "themes": [
+      {
+        "name": "Yūgure (Dark)",
+        "url": "./dist/dark.css",
+        "mode": "dark",
+        "description": "Deep indigo night with a magenta-lavender-sunset gradient accent."
+      },
+      {
+        "name": "Asayake (Light)",
+        "url": "./dist/light.css",
+        "mode": "light",
+        "description": "Warm cream paper with the same sunset gradient accent."
+      }
+    ]
+  },
+  "devDependencies": {
+    "sass": "1.55"
+  }
+}
