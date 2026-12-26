@@ -2602,6 +2602,376 @@ html[data-color=none] div.whiteboard-page .logseq-tldraw {
   --tl-selectStroke: rgb(var(--ctp-tl-selectStroke));
 }
 
+:root {
+  --yp-accent: #f0709f;
+  --yp-lavender: #b79bd6;
+  --yp-yellow: #f4de7e;
+  --yp-blue: #6fa0d8;
+  --yp-text: #ede6d6;
+  --yp-base: #191830;
+  --yp-mantle: #14132a;
+  --yp-crust: #0f0e22;
+  --yp-avatar: 112px;
+}
+
+:root[data-theme=light],
+:root.light-theme,
+:root.white-theme {
+  --yp-accent: #e15a94;
+  --yp-lavender: #8670b0;
+  --yp-yellow: #e8c24a;
+  --yp-blue: #3e6fa8;
+  --yp-text: #2b2550;
+  --yp-base: #fbf7ee;
+  --yp-mantle: #f3ecdf;
+  --yp-crust: #eae1ce;
+}
+
+.page-properties:has(a[data-ref=person]) {
+  position: relative;
+  display: flow-root;
+  overflow: hidden;
+  margin: 0.4rem 0 1.6rem;
+  padding: 1.6rem 1.7rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--yp-text) 12%, transparent);
+  border-radius: 18px;
+  background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--yp-accent) 11%, transparent), transparent 60%), radial-gradient(90% 90% at 100% 100%, color-mix(in srgb, var(--yp-blue) 10%, transparent), transparent 65%), var(--yp-mantle);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.55);
+}
+.page-properties:has(a[data-ref=person])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--yp-accent), var(--yp-lavender), var(--yp-yellow));
+}
+.page-properties:has(a[data-ref=person]) > div {
+  margin: 0.25rem 0 0;
+  color: var(--yp-text);
+  font-size: 0;
+}
+.page-properties:has(a[data-ref=person]) > div * {
+  font-size: 0.9rem;
+}
+.page-properties:has(a[data-ref=person]) .page-property-key,
+.page-properties:has(a[data-ref=person]) .property-key {
+  display: inline-block;
+  margin-right: 0.6rem;
+  color: color-mix(in srgb, var(--yp-text) 55%, transparent);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.page-properties:has(a[data-ref=person]) .property-key * {
+  font-size: inherit;
+}
+.page-properties:has(a[data-ref=person]) .page-property-value,
+.page-properties:has(a[data-ref=person]) .property-value {
+  display: inline;
+}
+.page-properties:has(a[data-ref=person]) .bracket {
+  display: none;
+}
+.page-properties:has(a[data-ref=person]) a.external-link svg,
+.page-properties:has(a[data-ref=person]) a.external-link::after {
+  display: none;
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(img) {
+  float: left;
+  margin: 0 1.5rem 0.5rem 0;
+}
+.page-properties:has(a[data-ref=person]) > div:has(img) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(img) .property-key {
+  display: none;
+}
+.page-properties:has(a[data-ref=person]) > div:has(img) .asset-container,
+.page-properties:has(a[data-ref=person]) > div:has(img) .image-resize {
+  margin: 0;
+  width: auto !important;
+  max-width: none !important;
+  display: block;
+}
+.page-properties:has(a[data-ref=person]) > div:has(img) img {
+  display: block;
+  width: var(--yp-avatar) !important;
+  height: var(--yp-avatar) !important;
+  max-width: none !important;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--yp-mantle), 0 0 0 5px var(--yp-accent), 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.2s;
+}
+.page-properties:has(a[data-ref=person]) > div:has(img) img:hover {
+  box-shadow: 0 0 0 3px var(--yp-mantle), 0 0 0 5px var(--yp-yellow), 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=rolle], [data-ref=rolle], [data-prop=rolle])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=position], [data-ref=position], [data-prop=position])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=role], [data-ref=role], [data-prop=role])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=titel], [data-ref=titel], [data-prop=titel])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=funktion], [data-ref=funktion], [data-prop=funktion])) {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=rolle], [data-ref=rolle], [data-prop=rolle])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=rolle], [data-ref=rolle], [data-prop=rolle])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=position], [data-ref=position], [data-prop=position])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=position], [data-ref=position], [data-prop=position])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=role], [data-ref=role], [data-prop=role])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=role], [data-ref=role], [data-prop=role])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=titel], [data-ref=titel], [data-prop=titel])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=titel], [data-ref=titel], [data-prop=titel])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=funktion], [data-ref=funktion], [data-prop=funktion])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=funktion], [data-ref=funktion], [data-prop=funktion])) .property-key {
+  display: none;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=rolle], [data-ref=rolle], [data-prop=rolle])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=position], [data-ref=position], [data-prop=position])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=role], [data-ref=role], [data-prop=role])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=titel], [data-ref=titel], [data-prop=titel])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=funktion], [data-ref=funktion], [data-prop=funktion])) * {
+  font-size: 1.08rem;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=rolle], [data-ref=rolle], [data-prop=rolle])) .page-property-value,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=rolle], [data-ref=rolle], [data-prop=rolle])) .property-value, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=position], [data-ref=position], [data-prop=position])) .page-property-value,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=position], [data-ref=position], [data-prop=position])) .property-value, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=role], [data-ref=role], [data-prop=role])) .page-property-value,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=role], [data-ref=role], [data-prop=role])) .property-value, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=titel], [data-ref=titel], [data-prop=titel])) .page-property-value,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=titel], [data-ref=titel], [data-prop=titel])) .property-value, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=funktion], [data-ref=funktion], [data-prop=funktion])) .page-property-value,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=funktion], [data-ref=funktion], [data-prop=funktion])) .property-value {
+  color: var(--yp-lavender);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation])) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.45rem 0.5rem 0 0;
+  padding: 0.28rem 0.8rem 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--yp-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--yp-accent) 10%, transparent);
+  color: var(--yp-text);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  font-size: 0;
+  border-color: color-mix(in srgb, var(--yp-lavender) 45%, transparent);
+  background: color-mix(in srgb, var(--yp-lavender) 14%, transparent);
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation]))::before {
+  content: "";
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.5rem;
+  background: var(--yp-accent);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z'/><path d='M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2'/><path d='M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2'/><path d='M10 6h4M10 10h4M10 14h4M10 18h4'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z'/><path d='M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2'/><path d='M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2'/><path d='M10 6h4M10 10h4M10 14h4M10 18h4'/></svg>") center/contain no-repeat;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation])):hover {
+  background: color-mix(in srgb, var(--yp-accent) 20%, transparent);
+  border-color: var(--yp-accent);
+  transform: translateY(-1px);
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation]))::before {
+  background: var(--yp-lavender);
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=email], [data-ref=email], [data-prop=email])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=e-mail], [data-ref=e-mail], [data-prop=e-mail])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mail], [data-ref=mail], [data-prop=mail])) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.45rem 0.5rem 0 0;
+  padding: 0.28rem 0.8rem 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--yp-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--yp-accent) 10%, transparent);
+  color: var(--yp-text);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  font-size: 0;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=email], [data-ref=email], [data-prop=email]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=e-mail], [data-ref=e-mail], [data-prop=e-mail]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mail], [data-ref=mail], [data-prop=mail]))::before {
+  content: "";
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.5rem;
+  background: var(--yp-accent);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='20' height='16' x='2' y='4' rx='2'/><path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='20' height='16' x='2' y='4' rx='2'/><path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/></svg>") center/contain no-repeat;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=email], [data-ref=email], [data-prop=email])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=e-mail], [data-ref=e-mail], [data-prop=e-mail])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mail], [data-ref=mail], [data-prop=mail])):hover {
+  background: color-mix(in srgb, var(--yp-accent) 20%, transparent);
+  border-color: var(--yp-accent);
+  transform: translateY(-1px);
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=telefon], [data-ref=telefon], [data-prop=telefon])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tel], [data-ref=tel], [data-prop=tel])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=phone], [data-ref=phone], [data-prop=phone])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mobil], [data-ref=mobil], [data-prop=mobil])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=handy], [data-ref=handy], [data-prop=handy])) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.45rem 0.5rem 0 0;
+  padding: 0.28rem 0.8rem 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--yp-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--yp-accent) 10%, transparent);
+  color: var(--yp-text);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  font-size: 0;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=telefon], [data-ref=telefon], [data-prop=telefon]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tel], [data-ref=tel], [data-prop=tel]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=phone], [data-ref=phone], [data-prop=phone]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mobil], [data-ref=mobil], [data-prop=mobil]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=handy], [data-ref=handy], [data-prop=handy]))::before {
+  content: "";
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.5rem;
+  background: var(--yp-accent);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/></svg>") center/contain no-repeat;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=telefon], [data-ref=telefon], [data-prop=telefon])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tel], [data-ref=tel], [data-prop=tel])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=phone], [data-ref=phone], [data-prop=phone])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mobil], [data-ref=mobil], [data-prop=mobil])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=handy], [data-ref=handy], [data-prop=handy])):hover {
+  background: color-mix(in srgb, var(--yp-accent) 20%, transparent);
+  border-color: var(--yp-accent);
+  transform: translateY(-1px);
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=linkedin], [data-ref=linkedin], [data-prop=linkedin])) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.45rem 0.5rem 0 0;
+  padding: 0.28rem 0.8rem 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--yp-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--yp-accent) 10%, transparent);
+  color: var(--yp-text);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  font-size: 0;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=linkedin], [data-ref=linkedin], [data-prop=linkedin]))::before {
+  content: "";
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.5rem;
+  background: var(--yp-accent);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z'/><rect x='2' y='9' width='4' height='12'/><circle cx='4' cy='4' r='2'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z'/><rect x='2' y='9' width='4' height='12'/><circle cx='4' cy='4' r='2'/></svg>") center/contain no-repeat;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=linkedin], [data-ref=linkedin], [data-prop=linkedin])):hover {
+  background: color-mix(in srgb, var(--yp-accent) 20%, transparent);
+  border-color: var(--yp-accent);
+  transform: translateY(-1px);
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=web], [data-ref=web], [data-prop=web])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=website], [data-ref=website], [data-prop=website])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=homepage], [data-ref=homepage], [data-prop=homepage])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=url], [data-ref=url], [data-prop=url])) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.45rem 0.5rem 0 0;
+  padding: 0.28rem 0.8rem 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--yp-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--yp-accent) 10%, transparent);
+  color: var(--yp-text);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  font-size: 0;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=web], [data-ref=web], [data-prop=web]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=website], [data-ref=website], [data-prop=website]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=homepage], [data-ref=homepage], [data-prop=homepage]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=url], [data-ref=url], [data-prop=url]))::before {
+  content: "";
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.5rem;
+  background: var(--yp-accent);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></svg>") center/contain no-repeat;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=web], [data-ref=web], [data-prop=web])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=website], [data-ref=website], [data-prop=website])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=homepage], [data-ref=homepage], [data-prop=homepage])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=url], [data-ref=url], [data-prop=url])):hover {
+  background: color-mix(in srgb, var(--yp-accent) 20%, transparent);
+  border-color: var(--yp-accent);
+  transform: translateY(-1px);
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=ort], [data-ref=ort], [data-prop=ort])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=standort], [data-ref=standort], [data-prop=standort])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=location], [data-ref=location], [data-prop=location])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=büro], [data-ref=büro], [data-prop=büro])) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.45rem 0.5rem 0 0;
+  padding: 0.28rem 0.8rem 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--yp-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--yp-accent) 10%, transparent);
+  color: var(--yp-text);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  font-size: 0;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=ort], [data-ref=ort], [data-prop=ort]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=standort], [data-ref=standort], [data-prop=standort]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=location], [data-ref=location], [data-prop=location]))::before, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=büro], [data-ref=büro], [data-prop=büro]))::before {
+  content: "";
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.5rem;
+  background: var(--yp-accent);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/><circle cx='12' cy='10' r='3'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/><circle cx='12' cy='10' r='3'/></svg>") center/contain no-repeat;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=ort], [data-ref=ort], [data-prop=ort])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=standort], [data-ref=standort], [data-prop=standort])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=location], [data-ref=location], [data-prop=location])):hover, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=büro], [data-ref=büro], [data-prop=büro])):hover {
+  background: color-mix(in srgb, var(--yp-accent) 20%, transparent);
+  border-color: var(--yp-accent);
+  transform: translateY(-1px);
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=email], [data-ref=email], [data-prop=email])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=email], [data-ref=email], [data-prop=email])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=e-mail], [data-ref=e-mail], [data-prop=e-mail])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=e-mail], [data-ref=e-mail], [data-prop=e-mail])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mail], [data-ref=mail], [data-prop=mail])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mail], [data-ref=mail], [data-prop=mail])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=telefon], [data-ref=telefon], [data-prop=telefon])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=telefon], [data-ref=telefon], [data-prop=telefon])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tel], [data-ref=tel], [data-prop=tel])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tel], [data-ref=tel], [data-prop=tel])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=phone], [data-ref=phone], [data-prop=phone])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=phone], [data-ref=phone], [data-prop=phone])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mobil], [data-ref=mobil], [data-prop=mobil])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mobil], [data-ref=mobil], [data-prop=mobil])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=handy], [data-ref=handy], [data-prop=handy])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=handy], [data-ref=handy], [data-prop=handy])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=linkedin], [data-ref=linkedin], [data-prop=linkedin])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=linkedin], [data-ref=linkedin], [data-prop=linkedin])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=web], [data-ref=web], [data-prop=web])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=web], [data-ref=web], [data-prop=web])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=website], [data-ref=website], [data-prop=website])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=website], [data-ref=website], [data-prop=website])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=homepage], [data-ref=homepage], [data-prop=homepage])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=homepage], [data-ref=homepage], [data-prop=homepage])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=url], [data-ref=url], [data-prop=url])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=url], [data-ref=url], [data-prop=url])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=ort], [data-ref=ort], [data-prop=ort])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=ort], [data-ref=ort], [data-prop=ort])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=standort], [data-ref=standort], [data-prop=standort])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=standort], [data-ref=standort], [data-prop=standort])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=location], [data-ref=location], [data-prop=location])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=location], [data-ref=location], [data-prop=location])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=büro], [data-ref=büro], [data-prop=büro])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=büro], [data-ref=büro], [data-prop=büro])) .property-key {
+  display: none;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=email], [data-ref=email], [data-prop=email])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=e-mail], [data-ref=e-mail], [data-prop=e-mail])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mail], [data-ref=mail], [data-prop=mail])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=telefon], [data-ref=telefon], [data-prop=telefon])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tel], [data-ref=tel], [data-prop=tel])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=phone], [data-ref=phone], [data-prop=phone])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mobil], [data-ref=mobil], [data-prop=mobil])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=handy], [data-ref=handy], [data-prop=handy])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=linkedin], [data-ref=linkedin], [data-prop=linkedin])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=web], [data-ref=web], [data-prop=web])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=website], [data-ref=website], [data-prop=website])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=homepage], [data-ref=homepage], [data-prop=homepage])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=url], [data-ref=url], [data-prop=url])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=ort], [data-ref=ort], [data-prop=ort])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=standort], [data-ref=standort], [data-prop=standort])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=location], [data-ref=location], [data-prop=location])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=büro], [data-ref=büro], [data-prop=büro])) * {
+  font-size: 0.9rem;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=firma], [data-ref=firma], [data-prop=firma])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=unternehmen], [data-ref=unternehmen], [data-prop=unternehmen])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=company], [data-ref=company], [data-prop=company])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=arbeitgeber], [data-ref=arbeitgeber], [data-prop=arbeitgeber])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=organisation], [data-ref=organisation], [data-prop=organisation])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=email], [data-ref=email], [data-prop=email])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=e-mail], [data-ref=e-mail], [data-prop=e-mail])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mail], [data-ref=mail], [data-prop=mail])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=telefon], [data-ref=telefon], [data-prop=telefon])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tel], [data-ref=tel], [data-prop=tel])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=phone], [data-ref=phone], [data-prop=phone])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=mobil], [data-ref=mobil], [data-prop=mobil])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=handy], [data-ref=handy], [data-prop=handy])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=linkedin], [data-ref=linkedin], [data-prop=linkedin])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=web], [data-ref=web], [data-prop=web])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=website], [data-ref=website], [data-prop=website])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=homepage], [data-ref=homepage], [data-prop=homepage])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=url], [data-ref=url], [data-prop=url])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=ort], [data-ref=ort], [data-prop=ort])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=standort], [data-ref=standort], [data-prop=standort])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=location], [data-ref=location], [data-prop=location])) a, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=büro], [data-ref=büro], [data-prop=büro])) a {
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+}
+
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tags], [data-ref=tags], [data-prop=tags])), .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=alias], [data-ref=alias], [data-prop=alias])) {
+  display: block;
+  margin: 0.5rem 0 0.6rem;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tags], [data-ref=tags], [data-prop=tags])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tags], [data-ref=tags], [data-prop=tags])) .property-key, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=alias], [data-ref=alias], [data-prop=alias])) .page-property-key,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=alias], [data-ref=alias], [data-prop=alias])) .property-key {
+  display: none;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tags], [data-ref=tags], [data-prop=tags])) *, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=alias], [data-ref=alias], [data-prop=alias])) * {
+  font-size: 0.78rem;
+}
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tags], [data-ref=tags], [data-prop=tags])) a.tag,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=tags], [data-ref=tags], [data-prop=tags])) a.page-ref, .page-properties:has(a[data-ref=person]) > div:has(:is([data-key=alias], [data-ref=alias], [data-prop=alias])) a.tag,
+.page-properties:has(a[data-ref=person]) > div:has(:is([data-key=alias], [data-ref=alias], [data-prop=alias])) a.page-ref {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--yp-blue) 16%, transparent);
+  color: var(--yp-blue);
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --yp-avatar: 84px;
+  }
+  .page-properties:has(a[data-ref=person]) {
+    padding: 1.3rem 1.1rem 1rem;
+  }
+}
 :root:not([data-color]), :root[data-color=none], :root[data-color=logseq] {
   --ctp-cm-theme: "ctp-asayake";
   --ctp-rosewater: 201, 154, 108;
